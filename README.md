@@ -106,3 +106,127 @@ Foram observados aspectos relacionados a:
 - Riscos relacionados à reutilização de senhas.
 - Diferenças entre tentativas tradicionais de força bruta e password spraying.
 
+O password spraying foi estudado conceitualmente como uma técnica que utiliza um conjunto reduzido de senhas comuns em diferentes contas.
+
+**Principal aprendizado:** mecanismos de proteção precisam considerar não apenas a quantidade de tentativas realizadas contra uma conta, mas também padrões de autenticação suspeitos em todo o ambiente.
+
+## 5. Materiais utilizados nos testes
+
+O projeto conta com listas de dados destinadas aos experimentos, organizadas de acordo com cada cenário.
+
+A estrutura contempla:
+
+- `usuarios.txt`: arquivo com identificadores de usuários utilizados no laboratório.
+- `senhas.txt`: conjunto de credenciais fictícias para os testes.
+- `senhas_spray.txt`: lista reduzida utilizada na demonstração conceitual de password spraying.
+
+Os arquivos foram preparados para manter os experimentos simples e facilitar a análise dos resultados.
+
+## 6. Resultados observados
+
+Os testes permitiram identificar diferentes situações relacionadas à segurança dos mecanismos de autenticação.
+
+| Cenário | Serviço analisado | Resultado documentado |
+|---|---|---|
+| 1 | FTP | Identificação de credenciais de teste |
+| 2 | DVWA | Estudo do formulário de autenticação |
+| 3 | SMB | Análise da exposição de usuários e autenticação |
+
+As evidências visuais das atividades estão organizadas na pasta `images/`.
+
+O conjunto de resultados demonstra como configurações inadequadas e credenciais frágeis podem aumentar os riscos de comprometimento de um sistema.
+
+## 7. Recomendações de segurança
+
+A partir dos pontos observados, algumas medidas podem contribuir para fortalecer os serviços analisados.
+
+**Proteção de serviços FTP**
+
+- Evitar a utilização de contas e senhas padrão.
+- Substituir FTP sem criptografia por alternativas seguras, como SFTP ou FTPS.
+- Aplicar políticas adequadas de autenticação.
+
+**Segurança de aplicações web**
+
+- Implementar limites para tentativas de autenticação.
+- Utilizar autenticação multifator (MFA).
+- Adotar mecanismos de CAPTCHA quando apropriado.
+- Implementar corretamente tokens CSRF.
+- Monitorar tentativas repetidas de acesso.
+
+**Proteção do serviço SMB**
+
+- Restringir acessos anônimos.
+- Desabilitar protocolos antigos e inseguros.
+- Aplicar regras de firewall.
+- Restringir permissões de compartilhamento.
+- Manter os serviços atualizados.
+
+**Monitoramento e controle de acessos**
+
+- Registrar eventos de autenticação.
+- Identificar padrões incomuns de tentativas de login.
+- Utilizar ferramentas de monitoramento e detecção.
+- Aplicar políticas de bloqueio de contas de maneira criteriosa.
+
+## 8. Conhecimentos desenvolvidos
+
+A realização desta atividade contribuiu para ampliar o conhecimento sobre segurança de redes e mecanismos de autenticação.
+
+Entre os principais aprendizados estão:
+
+- Compreensão dos conceitos de força bruta e password spraying.
+- Familiarização com ferramentas utilizadas em auditorias de segurança.
+- Importância do reconhecimento de serviços e portas.
+- Identificação de fragilidades em mecanismos de autenticação.
+- Compreensão dos riscos associados a senhas fracas.
+- Importância de mecanismos de proteção contra acessos não autorizados.
+- Utilização de máquinas virtuais para realização de experimentos seguros.
+
+Outro ponto importante foi perceber que a segurança de um sistema depende de vários fatores, incluindo configurações técnicas, políticas de acesso e comportamento dos usuários.
+
+## 9. Organização dos arquivos
+
+A estrutura do repositório foi organizada da seguinte maneira:
+
+```text
+projeto-medusa/
+│
+├── README.md
+│
+├── wordlists/
+│   ├── usuarios.txt
+│   ├── senhas.txt
+│   └── senhas_spray.txt
+│
+├── scripts/
+│   ├── lab_recon.sh
+│   └── dvwa_bruteforce.py
+│
+└── images/
+    ├── 01-topologia-rede.png
+    ├── 02-nmap-scan.png
+    ├── 03-medusa-ftp.png
+    ├── 04-dvwa-login.png
+    └── 05-medusa-smb.png
+```
+
+## 10. Fontes de consulta
+
+Durante o desenvolvimento, foram considerados materiais de documentação e estudo relacionados às ferramentas utilizadas:
+
+- Kali Linux — documentação oficial.
+- Medusa — documentação da ferramenta.
+- Nmap — manual oficial.
+- Metasploitable 2 — documentação da Rapid7.
+- DVWA — Damn Vulnerable Web Application.
+- OWASP — materiais sobre proteção de mecanismos de autenticação.
+- Digital Innovation One — desafio prático sobre ataques de força bruta com Medusa e Kali Linux.
+
+## Considerações finais
+
+O laboratório permitiu estudar, de forma prática e controlada, algumas das fragilidades que podem estar presentes em serviços de autenticação.
+
+A experiência também reforçou a importância de compreender como ferramentas de auditoria funcionam e, principalmente, como seus conhecimentos podem ser utilizados para identificar vulnerabilidades e melhorar a segurança de sistemas.
+
+Este projeto representa uma etapa de desenvolvimento na área de cibersegurança, reunindo conhecimentos teóricos, experimentação em laboratório e documentação técnica.
