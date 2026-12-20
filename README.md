@@ -40,11 +40,6 @@ Para manter os experimentos separados de sistemas reais, foi utilizada uma arqui
 
 A comunicação entre as máquinas foi realizada por meio do recurso Host-Only do VirtualBox.
 
-Endereços utilizados como referência:
-
-- Kali Linux: `192.168.56.10`
-- Metasploitable 2: `192.168.56.20`
-
 Essa configuração permite restringir a comunicação à rede interna criada para o laboratório.
 
 ## 3. Preparação das ferramentas
