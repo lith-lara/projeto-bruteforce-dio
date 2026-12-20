@@ -22,13 +22,6 @@ Kali Linux	Máquina	Kali Linux 2024.x	192.168.56.10
 Metasploitable 2	Alvo vulnerável (FTP, SMB, DVWA)	Ubuntu 8.04 (modificado)	192.168.56.20
 Rede: VirtualBox Host-Only Adapter ( vboxnet0), garantindo que o tráfego de ataque fique restrito à rede interna do laboratório, sem saída para a internet ou para a rede do host.
 
-┌───────────────────────┐        Rede Host-Only        ┌───────────────────────────┐
-│     Kali Linux         │ <───── 192.168.56.0/24 ────> │     Metasploitable 2       │
-│  192.168.56.10          │                              │  192.168.56.20             │
-│  (Medusa, Nmap,          │                              │  FTP (vsftpd 2.3.4)        │
-│   enum4linux)            │                              │  SMB (Samba 3.x)           │
-│                           │                              │  DVWA (Apache/PHP/MySQL)   │
-└───────────────────────┘                              └───────────────────────────┘
 ⚙️ Configuração do Ambiente
 1. VirtualBox — Rede Host-Only
 Arquivo > Host Network Manager → criar um adaptador (ex.: vboxnet0), com DHCP desabilitado para controle manual dos IPs.
@@ -170,8 +163,8 @@ Exposição de usuários via enumeração SMB ( enum4linux/ rpcclient)	Restringi
 Ataque de força bruta com senhas	Política de senha com bloqueio progressivo (account lockout), monitoramento de tentativa de login com SIEM/IDS, MFA e banimento de senhas presentes em listas desconhecidas de vazamentos (ex.: API Have I Been Pwned).
 Falta de monitoramento	Logging centralizado e alertas para diversas tentativas de detecção de falhas em curto intervalo de tempo (ex.: Fail2Ban, SIEM).
 🧠 Aprendizados e Reflexões
-Ataques de força bruta são simples de executar, mas sua eficácia real depende quase da higiene de senhas do ambiente-alvo — a maior parte das credenciais do Metasploitable 2 foi obtida por ser literalmente o nome de usuário repetido como senha.
-O cenário web (DVWA) deixou claro que ferramentas de automação de força bruta não lidam sozinhas com proteções modernas (token CSRF,sessão dinâmica, CAPTCHA) — é necessário entender o fluxo da aplicação para adaptar o ataque, o que também evidencia o valor dessas proteções como mitigação.
+Ataques de força bruta são simples de executar, mas sua eficácia real depende quase da higiene de senhas do ambiente-alvo.
+O cenário web (DVWA) deixou claro que ferramentas de automação de força bruta não lidam sozinhas com proteções modernas (token CSRF,sessão dinâmica, CAPTCHA).
 A técnica de pulverização de senha reforça a importância de políticas de bloqueio inteligentes: um bloqueio após algumas tentativas por usuário é menos eficaz contra a pulverização do que um monitoramento baseado em volume de experimentos por IP/origem.
 Trabalhar em uma rede host-only isolada foi essencial para garantir que todo o exercício fique contido, sem qualquer risco de impacto em sistemas reais.
 🗂️ Estrutura do Repositório
